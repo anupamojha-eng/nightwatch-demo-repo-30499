@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nightwatch | AI On-Call Agent</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="glass-background">
+        <div class="glow-orb red"></div>
+        <div class="glow-orb blue"></div>
+        <div class="glow-orb purple"></div>
+    </div>
+
+    <div class="app-container">
+        <header class="header glass-panel">
+            <div class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+                Nightwatch
+            </div>
+            <div class="trust-metric">
+                <span class="trust-label">STATISTICAL CONFIDENCE</span>
+                <div class="trust-value-container">
+                    <span id="trust-value">10</span><span class="trust-max">%</span>
+                </div>
+                <div class="trust-bar-bg">
+                    <div id="trust-bar-fill" class="trust-bar-fill" style="width: 10%;"></div>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-layout">
+            <aside class="sidebar glass-panel">
+                <h3>Controls</h3>
+                <p class="sidebar-desc">Simulate external interactions with the Nightwatch agent.</p>
+                
+                <div class="control-group">
+                    <label>Manager / Peer Review</label>
+                    <button id="btn-feedback" class="btn primary glow-btn">Praise Recent Actions</button>
+                    <p class="help-text">Increases statistical confidence.</p>
+                </div>
+
+                <div class="control-group">
+                    <label>Emergency Handoff</label>
+                    <button id="btn-interrupt" class="btn danger">Interrupt & Take Handoff</button>
+                    <p class="help-text">Halts current reasoning loop immediately.</p>
+                </div>
+            </aside>
+
+            <section class="feed-container glass-panel">
+                <div class="feed-header">
+                    <h3>Live Triage Feed</h3>
+                    <div class="pulse-indicator">
+                        <div class="dot"></div> Listening for alerts...
+                    </div>
+                </div>
+                <div id="feed" class="feed">
+                    <!-- Alert cards will be injected here -->
+                </div>
+            </section>
+
+            <aside class="obs-sidebar glass-panel">
+                <div class="feed-header">
+                    <h3>Agent Telemetry</h3>
+                </div>
+                <div id="obs-feed" class="feed">
+                    <!-- Traces will be injected here -->
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

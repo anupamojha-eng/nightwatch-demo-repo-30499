@@ -1,0 +1,74 @@
+[
+  {
+    "commit_id": "c001004",
+    "repo": "infra-terraform",
+    "message": "update",
+    "diff_summary": "connection pool size changed from 30 to 15",
+    "category": "infra",
+    "inferred_business_rationale": "part of a gradual feature rollout to reduce risk of a bad release",
+    "timestamp": "2026-01-01T02:13:00Z"
+  },
+  {
+    "commit_id": "c001008",
+    "repo": "payment-gateway",
+    "message": "misc changes",
+    "diff_summary": "changed default page size from 3 to 500",
+    "category": "config",
+    "inferred_business_rationale": "cost-reduction effort, reducing resource usage under low load",
+    "timestamp": "2026-05-09T00:48:00Z"
+  },
+  {
+    "commit_id": "c001011",
+    "repo": "payment-gateway",
+    "message": "typo",
+    "diff_summary": "cache TTL changed from 30s to 10s",
+    "category": "config",
+    "inferred_business_rationale": "part of a gradual feature rollout to reduce risk of a bad release",
+    "timestamp": "2026-07-12T19:16:00Z"
+  },
+  {
+    "commit_id": "c001015",
+    "repo": "checkout-service",
+    "message": "wip",
+    "diff_summary": "added database index on 'sessions' table, column 'retry_count'",
+    "category": "db",
+    "inferred_business_rationale": "supporting an upcoming product launch or seasonal traffic event",
+    "timestamp": "2026-02-22T08:44:00Z"
+  },
+  {
+    "commit_id": "c001022",
+    "repo": "payment-gateway",
+    "message": "quick fix",
+    "diff_summary": "migrated table 'sessions' schema, added column 'created_at'",
+    "category": "db",
+    "inferred_business_rationale": "preparing infrastructure for a planned migration",
+    "timestamp": "2026-07-02T03:09:00Z"
+  },
+  {
+    "commit_id": "c001031",
+    "repo": "checkout-service",
+    "message": "quick fix",
+    "diff_summary": "connection pool size changed from 15 to 5",
+    "category": "infra",
+    "inferred_business_rationale": "performance optimization ahead of an anticipated traffic spike",
+    "timestamp": "2026-06-16T17:10:00Z"
+  },
+  {
+    "commit_id": "c001035",
+    "repo": "checkout-service",
+    "message": "misc changes",
+    "diff_summary": "changed default page size from 100 to 15",
+    "category": "config",
+    "inferred_business_rationale": "compliance or security hardening requirement",
+    "timestamp": "2026-06-21T11:28:00Z"
+  },
+  {
+    "commit_id": "c001045",
+    "repo": "payment-gateway",
+    "message": "minor update",
+    "diff_summary": "added rate limit of 15 req/s on 'v1/checkout' endpoint",
+    "category": "api",
+    "inferred_business_rationale": "likely a response to a production incident or customer-reported latency issue",
+    "timestamp": "2026-07-28T07:10:00Z"
+  }
+]
