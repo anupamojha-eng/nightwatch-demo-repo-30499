@@ -63,8 +63,12 @@ async def give_feedback():
 
 @app.post("/api/interrupt")
 async def interrupt_agent():
-    agent.interrupted = True
-    return {"status": "success"}
+    # Toggle stalled state
+    if hasattr(agent, "is_stalled"):
+        agent.is_stalled = not agent.is_stalled
+    else:
+        agent.interrupted = True
+    return {"status": "success", "is_stalled": getattr(agent, "is_stalled", False)}
 
 @app.post("/api/approve")
 async def approve_action(req: Request):
@@ -99,6 +103,8 @@ async def run_simulator():
     # Wait 2 seconds before first alert so UI has time to load
     await asyncio.sleep(2)
     while True:
+        while getattr(agent, "is_stalled", False):
+            await asyncio.sleep(1)
         # Select random event
         event = random.choice(SIMULATED_EVENTS)
         alert_id = str(uuid.uuid4())[:8]

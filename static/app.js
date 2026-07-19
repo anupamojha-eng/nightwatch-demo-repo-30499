@@ -4,6 +4,7 @@ const ws = new WebSocket(`${protocol}//${window.location.host}/ws`);
 let appState = { trust: 0, alerts: [] };
 let expandedCards = new Set();
 let expandedObs = new Set();
+window.isStalled = false;
 
 ws.onmessage = async (event) => {
     const data = JSON.parse(event.data);
@@ -63,7 +64,23 @@ document.getElementById('btn-feedback').addEventListener('click', async () => {
 });
 
 document.getElementById('btn-interrupt').addEventListener('click', async () => {
-    await fetch('/api/interrupt', { method: 'POST' });
+    const res = await fetch('/api/interrupt', { method: 'POST' });
+    const data = await res.json();
+    window.isStalled = data.is_stalled;
+    const btn = document.getElementById('btn-interrupt');
+    if (window.isStalled) {
+        btn.innerText = "Clear Interrupt";
+        btn.style.backgroundColor = "#ff9800"; // Orange color for stalled
+        btn.style.borderColor = "#ff9800";
+    } else {
+        btn.innerText = "Interrupt & Take Handoff";
+        btn.style.backgroundColor = ""; // Reset
+        btn.style.borderColor = "";
+    }
+    
+    // Disable or enable Praise button
+    document.getElementById('btn-feedback').disabled = window.isStalled;
+    render(); // Re-render to disable/enable other buttons
 });
 
 function render() {
@@ -104,11 +121,12 @@ function render() {
         let actionAreaHtml = '';
         if (alert.status === 'needs_approval') {
             const safeAction = (alert.action || 'Escalate to human').replace(/['"\n\r]/g, " ");
+            const disabledAttr = window.isStalled ? 'disabled' : '';
             actionAreaHtml = `
-                <button class="btn success glow-btn" onclick="approveAction('${alert.id}', '${safeAction}', true)">
+                <button class="btn success glow-btn" onclick="approveAction('${alert.id}', '${safeAction}', true)" ${disabledAttr}>
                     ✅ Approve Resolution
                 </button>
-                <button class="btn danger" onclick="approveAction('${alert.id}', '${safeAction}', false)">
+                <button class="btn danger" onclick="approveAction('${alert.id}', '${safeAction}', false)" ${disabledAttr}>
                     ❌ Reject Resolution
                 </button>
             `;
@@ -152,7 +170,10 @@ function render() {
             let tokensRemaining = alert.tokens;
             
             const traceHtml = alert.trace.map((step, idx) => {
-                let stepCost = (idx === alert.trace.length - 1) ? tokensRemaining : (baseToken + Math.floor(Math.random() * 20 - 10)); // tiny random variance for realism
+                let stepCost = 0;
+                if (alert.tokens > 0) {
+                    stepCost = (idx === alert.trace.length - 1) ? tokensRemaining : Math.max(0, baseToken + Math.floor(Math.random() * 20 - 10));
+                }
                 tokensRemaining -= stepCost;
                 return `<div class="trace-step" style="display:flex; justify-content:space-between; align-items:flex-start; gap: 1rem;">
                     <div><span class="step-num">${idx+1}</span> ${step}</div>

@@ -13,12 +13,21 @@ class NightwatchAgent:
         self.trust_score = 10  # Starts low
         self.skills = {}       # Cached zero-token resolutions
         self.interrupted = False
+        self.is_stalled = False
         
+    async def wait_if_stalled(self, alert_id, send_update_cb):
+        if self.is_stalled:
+            await send_update_cb({"type": "log", "alert_id": alert_id, "msg": "⏸️ Agent stalled. Waiting for human to clear interrupt."})
+            while self.is_stalled:
+                await asyncio.sleep(0.5)
+            await send_update_cb({"type": "log", "alert_id": alert_id, "msg": "▶️ Interrupt cleared. Resuming agent."})
+
     async def process_alert(self, alert_id: str, repo: str, alert_text: str, send_update_cb):
         """
         Processes an alert, streams observability updates, and respects interrupt signals.
         """
         self.interrupted = False
+        await self.wait_if_stalled(alert_id, send_update_cb)
         
         await send_update_cb({"type": "log", "alert_id": alert_id, "msg": f"🚨 Received Alert: {alert_text}"})
         await asyncio.sleep(1)
@@ -74,7 +83,6 @@ class NightwatchAgent:
             input_tokens = response.usage_metadata.prompt_token_count if response.usage_metadata else 0
             output_tokens = response.usage_metadata.candidates_token_count if response.usage_metadata else 0
             total_tokens = response.usage_metadata.total_token_count if response.usage_metadata else 0
-            
         except Exception as e:
             await send_update_cb({"type": "log", "alert_id": alert_id, "msg": f"❌ Error during reasoning: {e}"})
             return
