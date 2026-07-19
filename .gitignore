@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.pyc
+nightwatch.db
+state*.json
+test_*.js
